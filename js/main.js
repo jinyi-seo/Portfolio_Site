@@ -156,7 +156,7 @@ function initPortfolioInteractions() {
     if (!item) return;
 
     $("#modal-title").text(item.title);
-    $("#modal-meta").text(`분야/기술: ${item.techOrGenre}`);
+    $("#modal-meta").text(`분야 | ${item.techOrGenre}`);
     $("#modal-summary").text(item.summary);
 
     if (item.link) {

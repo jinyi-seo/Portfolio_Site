@@ -33,10 +33,10 @@ body {
 }
 .top-bar-inner {
   max-width: 1150px; height: 62px; margin: 0 auto; padding: 0 1.8rem;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.75);
   backdrop-filter: blur(10px); border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 8px 24px rgba(130, 140, 175, 0.14);
+  box-shadow: 0 8px 24px rgba(130, 140, 175, 0.10);
   display: flex; justify-content: space-between; align-items: center;
 }
 

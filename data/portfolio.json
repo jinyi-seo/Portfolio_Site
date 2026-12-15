@@ -3,14 +3,14 @@
     "id": 1,
     "type": "webtoon",
     "isPrivate": false,
-    "title": "웹툰 대표작: 무제",
-    "summary": "로맨스 판타지 장르 연재작 (클릭 시 세로 스크롤 뷰어 실행)",
+    "title": "장편 웹툰 : 무제",
+    "summary": "(클릭 시 세로 스크롤 뷰어 실행)",
     "thumbnail": "https://placehold.co/400x300/fce4ec/7a5c68?text=Time+Boundary+EP.1",
     "images": [
       "https://placehold.co/720x1200/f8bbd0/5c434d?text=Episode+1+-+Cut+01+(Scroll+Down)",
       "https://placehold.co/720x1200/fce4ec/7a5c68?text=Episode+1+-+Cut+02+(Vertical+View)"
     ],
-    "techOrGenre": "로맨스 판타지 / 세로 스크롤 연출",
+    "techOrGenre": "로맨스 판타지/장편",
     "link": ""
   },
   {
@@ -18,25 +18,25 @@
     "type": "dev",
     "isPrivate": false,
     "title": "알고리즘 스터디 기록 웹앱",
-    "summary": "JavaScript와 LocalStorage를 활용한 개인 문제 풀이 트래커",
+    "summary": "JavaScript를 활용한 개인 문제 풀이",
     "thumbnail": "https://placehold.co/400x300/e3f2fd/4a6b82?text=Algorithm+Tracker",
     "images": [
       "https://placehold.co/800x450/e3f2fd/4a6b82?text=Algorithm+Tracker+Dashboard+UI"
     ],
-    "techOrGenre": "HTML5 / CSS3 / JavaScript",
+    "techOrGenre": "HTML5/CSS3/JavaScript",
     "link": "https://github.com/"
   },
   {
     "id": 3,
     "type": "webtoon",
     "isPrivate": false,
-    "title": "단편 웹툰: 코드와 펜",
-    "summary": "개발을 공부하는 웹툰 작가의 유쾌한 작업실 일상 에피소드",
+    "title": "단편 웹툰 : 무제",
+    "summary": "일상의 이야기를 담은 웹툰",
     "thumbnail": "https://placehold.co/400x300/e8f5e9/4e6e58?text=Code+%26+Pen",
     "images": [
       "https://placehold.co/720x1500/e8f5e9/4e6e58?text=Short+Episode+-+Full+Vertical+Cut"
     ],
-    "techOrGenre": "일상 개그 / 단편 웹툰",
+    "techOrGenre": "일상/단편",
     "link": ""
   },
   {
@@ -50,7 +50,7 @@
       "https://placehold.co/720x1400/f3e5f5/6a5273?text=Character+Sheet+%26+Rough+Cut+01",
       "https://placehold.co/720x1400/ede7f6/594a73?text=Storyboard+Draft+Cut+02"
     ],
-    "techOrGenre": "미공개 원고 / 캐릭터 시트",
+    "techOrGenre": "미공개 원고/캐릭터 시트",
     "link": ""
   },
   {
@@ -63,7 +63,7 @@
     "images": [
       "https://placehold.co/720x1200/fff3e0/7d6340?text=Key+Visual+Illustration+Final"
     ],
-    "techOrGenre": "외주 일러스트 / 키비주얼",
+    "techOrGenre": "외주 일러스트/키비주얼",
     "link": ""
   }
 ]
