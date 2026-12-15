@@ -283,4 +283,5 @@ body {
   .hero-slide { width: 100%; flex: none; }
   .main-swiper { height: 240px; }
   .work-item { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+  .greeting-text { display: none !important; }
 }

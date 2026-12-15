@@ -13,7 +13,7 @@ function updateAuthUI() {
 
   if (currentUser) {
     // 1. 로그인 된 상태
-    $("#user-greeting").text(`${currentUser}님 환영합니다!`).show();
+    $("#user-greeting").text(`${currentUser}님`).show();
     $("#auth-action-btn").html('<i class="fa-solid fa-right-from-bracket"></i> LOGOUT');
 
     // 비공개 아카이브 잠금 해제 및 비공개 작품 카드 렌더링
