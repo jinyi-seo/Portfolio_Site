@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>CONTACT</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* 스크롤바 */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track {
+      background: rgba(244, 246, 252, 0.7);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #f3b5c4 0%, #a5c4f7 100%);
+      border-radius: 999px;
+    }
+
+    /* 배경 */
+    body {
+      font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+      padding: 1.2rem; min-height: 100vh;
+      background: linear-gradient(120deg, #f9dfdf 0%, #f5eaf7 48%, #dce7fa 100%);
+      color: #2d3436; display: flex; justify-content: center; align-items: center;
+    }
+
+    /* 둥근 화이트 카드 컨테이너 */
+    .contact-card {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px); padding: 1.8rem; border-radius: 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 12px 32px rgba(130, 140, 175, 0.16);
+    }
+    h2 {
+      font-size: 1.35rem; font-weight: 800; margin-bottom: 0.35rem;
+      color: #2d3436; letter-spacing: 0.4px;
+    }
+    p.desc { font-size: 0.88rem; color: #636e72; margin-bottom: 1.3rem; }
+    .form-group { margin-bottom: 0.95rem; }
+    label {
+      display: block; font-weight: 700; margin-bottom: 0.35rem;
+      font-size: 0.85rem; color: #4a5568;
+    }
+    input, select, textarea {
+      width: 100%; padding: 0.65rem 0.9rem;
+      border: 1.5px solid #e2e8f0; border-radius: 10px;
+      font-family: inherit; font-size: 0.9rem;
+      color: #2d3436; background: #ffffff;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #f3a6b8; }
+    textarea { resize: vertical; min-height: 95px; }
+
+    /* 버튼 */
+    .submit-btn {
+      width: 100%; padding: 0.8rem; margin-top: 0.4rem;
+      background: linear-gradient(135deg, #f6a6b8 0%, #ef94a9 100%);
+      color: #ffffff; border: none; border-radius: 20px;
+      font-weight: 700; cursor: pointer; font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(239, 148, 169, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+    }
+    .submit-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+    }
+
+    /* 상태 안내 메시지 */
+    .status-msg {
+      margin-top: 1rem; padding: 0.85rem 1rem;
+      border-radius: 10px; font-size: 0.86rem; font-weight: 600;
+      line-height: 1.45; display: none;
+    }
+    .error {
+      background: #ffeef2; color: #e06c88;
+      border: 1px solid #ffd6e0;
+    }
+    .success {
+      background: #eef4ff; color: #5a7ec8;
+      border: 1px solid #d6e4ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="contact-card">
+    <h2>CONTACT</h2>
+    <p class="desc">웹툰 외주, 일러스트 협업 문의를 남겨주세요.</p>
+
+    <form id="contact-form">
+      <div class="form-group">
+        <label for="sender-name">성함/기업명</label>
+        <input type="text" id="sender-name" placeholder="예: 홍길동/OO스튜디오" />
+      </div>
+      <div class="form-group">
+        <label for="sender-email">회신받을 이메일</label>
+        <input type="email" id="sender-email" placeholder="example@email.com" />
+      </div>
+      <div class="form-group">
+        <label for="inquiry-type">문의 유형</label>
+        <select id="inquiry-type">
+          <option value="webtoon">웹툰 / 아트워크 협업</option>
+          <option value="etc">기타 문의</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="inquiry-msg">문의 내용</label>
+        <textarea id="inquiry-msg" rows="4" placeholder="상세 내용을 입력해 주세요"></textarea>
+      </div>
+      <button type="submit" class="submit-btn">문의 접수하기</button>
+    </form>
+
+    <div id="contact-status" class="status-msg"></div>
+  </div>
+
+  <script>
+    $(document).ready(function () {
+      $("#contact-form").on("submit", function (e) {
+        e.preventDefault();
+        const name = $("#sender-name").val().trim();
+        const email = $("#sender-email").val().trim();
+        const msg = $("#inquiry-msg").val().trim();
+        const $status = $("#contact-status");
+
+        // [상태 안내: 입력 오류 검증]
+        if (!name || !email || !msg) {
+          $status.removeClass("success").addClass("error")
+                 .text("⚠ 모든 항목(성함, 이메일, 문의 내용)을 입력해 주세요.").fadeIn();
+          return;
+        }
+
+        // [상태 안내: 처리 완료]
+        $status.removeClass("error").addClass("success")
+               .html(`✅ <strong>${name}</strong>님의 문의가 정상적으로 접수되었습니다.<br>2초 후 창이 자동으로 닫힙니다.`).fadeIn();
+
+        // 2초 후 팝업 창 닫기
+        setTimeout(function () {
+          window.close();
+        }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>

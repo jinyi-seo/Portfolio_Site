@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>서진이 | PORTFOLIO</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+  
+  <!-- Swiper.js CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- jQuery & Swiper.js CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+</head>
+<body>
+  <!-- 상단 네비게이션 바 -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="nav-left">
+        <!-- 드롭다운 토글 -->
+        <button id="brand-dropdown-btn" class="brand-btn">
+          PORTFOLIO <span id="arrow-icon"><i class="fa-solid fa-list"></i></span>
+        </button>
+
+        <!-- 카테고리 -->
+        <ul id="dropdown-menu" class="dropdown-box" style="display: none;">
+          <li><a href="#about-section" class="scroll-link">ABOUT</a></li>
+          <li><a href="#work-section" class="scroll-link">WORK</a></li>
+          <li><a href="#portfolio-section" class="scroll-link">PORTFOLIO</a></li>
+          <li><a href="#board-section" class="scroll-link">PRIVATE <i class="fa-solid fa-user-lock"></i></a></li>
+        </ul>
+      </div>
+
+      <!-- 버튼 -->
+      <div class="nav-right">
+        <span id="user-greeting" class="greeting-text" style="display: none;"></span>
+        <!-- 버튼 1 -->
+        <button id="auth-action-btn" class="btn">
+          <i class="fa-solid fa-circle-user"></i> LOGIN</button>
+        <!-- 버튼 2 -->
+        <button id="contact-popup-btn" class="btn">
+          CONTACT <i class="fa-solid fa-comments"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 -->
+  <main class="main-wrapper">
+    
+    <!-- 1. ABOUT -->
+    <section id="about-section" class="hero-section">
+      <div class="hero-slide">
+        <!-- Swiper 슬라이더 -->
+        <div class="swiper main-swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <img src="https://placehold.co/680x380/fce4ec/7a5c68?text=Webtoon+Highlight" alt="1" />
+            </div>
+            <div class="swiper-slide">
+              <img src="https://placehold.co/680x380/e3f2fd/4a6b82?text=Software+Project" alt="2" />
+            </div>
+            <div class="swiper-slide">
+              <img src="https://placehold.co/680x380/f3e5f5/6a5273?text=Character+Artwork" alt="3" />
+            </div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+
+      <div class="hero-intro">
+        <span class="sub-tag">INDUK UNIVERSITY COMPUTER SOFTWARE</span>
+        <h2>서진이 | SEO JINYI</h2>
+        <p>
+          소개글 본문
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+        </p>
+        <div class="skill-badges">
+          <span>Clip Studio</span>
+          <span>UI/UX Design</span>
+          <span>HTML5/CSS3</span>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- 2. WORK -->
+    <section id="work-section" class="content-section">
+      <h2 class="section-title">WORK & EXPERIENCE</h2>
+      <div class="work-timeline">
+        <div class="work-item">
+          <span class="year">~ 현재</span>
+          <div>
+            <h4>최근 이력 내용</h4>
+            <p>프론트엔드 웹 개발, 자료구조, 알고리즘 및 소프트웨어 공학 전공</p>
+          </div>
+        </div>
+        <div class="work-item">
+          <span class="year">년도 2</span>
+          <div>
+            <h4>이전 이력 내용</h4>
+            <p>세로 스크롤 기반 웹툰 연출, 원고 마감 프로세스 및 독자 피드백 분석 경험</p>
+          </div>
+        </div>
+        <div class="work-item">
+          <span class="year">년도 1</span>
+          <div>
+            <h4>이전 이력 내용</h4>
+            <p>세로 스크롤 기반 웹툰 연출, 원고 마감 프로세스 및 독자 피드백 분석 경험</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- 3. PORTFOLIO -->
+    <section id="portfolio-section" class="content-section">
+      <div class="section-header-flex">
+        <h2 class="section-title">PORTFOLIO</h2>
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">전체 보기</button>
+          <button class="filter-btn" data-filter="webtoon">웹툰 / 아트</button>
+        </div>
+      </div>
+
+      <!-- 상태 안내 -->
+      <div id="portfolio-status" class="status-box">포트폴리오 데이터를 불러오는 중입니다...</div>
+
+      <!-- 포트폴리오 카드 그리드 (fetch) -->
+      <div id="portfolio-grid" class="grid-container"></div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- 4. PRIVATE (회원 전용) -->
+    <section id="board-section" class="content-section">
+      <h2 class="section-title">PRIVATE ARCHIVE (회원 전용)</h2>
+
+      <!-- 비로그인 상태일 때 보이는 잠금 안내 -->
+      <div id="board-locked" class="status-box warning">
+        <i class="fa-solid fa-lock"></i> 대외비 프로젝트 및 미공개 아트워크는 로그인한 회원에게만 공개됩니다.
+      </div>
+
+      <!-- 로그인 상태일 때만 열리는 비공개 작품 그리드 -->
+      <div id="board-content" style="display: none;">
+        <p style="margin-bottom: 1.2rem; color: #555; font-size: 0.95rem;">
+          <i class="fa-solid fa-unlock"></i> 회원 인증이 완료되었습니다.
+          카드를 클릭하면 상세 원고 및 프로젝트 화면을 확인할 수 있습니다.
+        </p>
+        <div id="private-portfolio-grid" class="grid-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- [모달 1] 작품 상세 보기 -->
+  <div id="detail-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <button id="close-modal" class="close-btn">✕ 닫기</button>
+      <h2 id="modal-title"></h2>
+      <p id="modal-meta" class="meta-text"></p>
+      <p id="modal-summary"></p>
+      <a id="modal-link" href="#" target="_blank" style="display: none;">
+        <i class="fa-brands fa-github"></i> GitHub </a>
+      <hr />
+      <!-- 세로로 긴 이미지가 1단으로 들어가는 영역 -->
+      <div id="modal-images" class="vertical-viewer"></div>
+    </div>
+  </div>
+
+  <!-- [모달 2] 로그인 / 회원가입 -->
+  <div id="auth-modal" class="modal" style="display: none;">
+    <div class="modal-content small">
+      <button id="close-auth-modal" class="close-btn">✕</button>
+      <h3 id="auth-title">LOGIN</h3>
+      <form id="auth-form" class="box-form">
+        <input type="text" id="user-id" placeholder="아이디" required />
+        <input type="password" id="user-pw" placeholder="비밀번호" required />
+        <button type="submit" id="auth-submit-btn" class="btn">LOGIN</button>
+      </form>
+      <p id="auth-error" class="error-msg"></p>
+      <button type="button" id="toggle-auth-mode" class="link-btn"><i class="fa-solid fa-user-plus"></i> 회원가입</button>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/board.js"></script>
+</body>
+</html>
