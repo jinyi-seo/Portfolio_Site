@@ -32,7 +32,7 @@
     .contact-card {
       width: 100%;
       background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px); padding: 1.8rem; border-radius: 10px;
+      backdrop-filter: blur(10px); padding: 1.8rem; border-radius: 15px;
       border: 1.5px solid rgba(255, 255, 255, 0.95);
       box-shadow: 0 12px 32px rgba(130, 140, 175, 0.16);
     }
@@ -48,7 +48,7 @@
     }
     input, select, textarea {
       width: 100%; padding: 0.65rem 0.9rem;
-      border: 1.5px solid #e2e8f0; border-radius: 10px;
+      border: 1.5px solid #e2e8f0; border-radius: 5px;
       font-family: inherit; font-size: 0.9rem;
       color: #2d3436; background: #ffffff;
       outline: none;
@@ -61,9 +61,8 @@
     .submit-btn {
       width: 100%; padding: 0.8rem; margin-top: 0.4rem;
       background: linear-gradient(135deg, #f6a6b8 0%, #ef94a9 100%);
-      color: #ffffff; border: none; border-radius: 20px;
+      color: #ffffff; border: none; border-radius: 5px;
       font-weight: 700; cursor: pointer; font-size: 0.95rem;
-      box-shadow: 0 4px 12px rgba(239, 148, 169, 0.35);
       transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
     }
     .submit-btn:hover {
@@ -90,7 +89,7 @@
 <body>
   <div class="contact-card">
     <h2>CONTACT</h2>
-    <p class="desc">웹툰 외주, 일러스트 협업 문의를 남겨주세요.</p>
+    <p class="desc">웹툰, 일러스트 협업 및 기타 문의를 남겨주세요.</p>
 
     <form id="contact-form">
       <div class="form-group">
@@ -104,7 +103,7 @@
       <div class="form-group">
         <label for="inquiry-type">문의 유형</label>
         <select id="inquiry-type">
-          <option value="webtoon">웹툰 / 아트워크 협업</option>
+          <option value="webtoon">웹툰/아트워크 협업</option>
           <option value="etc">기타 문의</option>
         </select>
       </div>
