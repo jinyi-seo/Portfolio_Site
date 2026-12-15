@@ -113,7 +113,7 @@ body {
   border: 1px solid #fff;
 }
 .main-swiper img { width: 100%; height: 100%; object-fit: cover; }
-.swiper-pagination-bullet { background: #cbd5e1; opacity: 0.8; }
+.swiper-pagination-bullet { background: #fff2f5; opacity: 0.8; }
 .swiper-pagination-bullet-active { background: #86b6f6; width: 18px; border-radius: 6px; }
 
 .hero-intro { flex: 1; padding-top: 1rem;}
