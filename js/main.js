@@ -14,7 +14,7 @@ function initMainSwiper() {
   new Swiper(".main-swiper", {
     loop: true, // 슬라이드 무한 반복
     autoplay: {
-      delay: 3500, // 3.5초마다 자동 전환
+      delay: 3000, // 3초마다 자동 전환
       disableOnInteraction: false,
     },
     pagination: {
