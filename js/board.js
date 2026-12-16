@@ -14,7 +14,8 @@ function updateAuthUI() {
   if (currentUser) {
     // 1. 로그인 된 상태
     $("#user-greeting").text(`${currentUser}님`).show();
-    $("#auth-action-btn").html('<i class="fa-solid fa-right-from-bracket"></i> LOGOUT');
+    $("#auth-action-btn")
+    .html('<i class="fa-solid fa-right-from-bracket"></i> <span class="btn-text">LOGOUT</span>');
 
     // 비공개 아카이브 잠금 해제 및 비공개 작품 카드 렌더링
     $("#board-locked").hide();
@@ -23,7 +24,8 @@ function updateAuthUI() {
   } else {
     // 2. 비로그인 상태
     $("#user-greeting").hide().text("");
-    $("#auth-action-btn").html('<i class="fa-solid fa-circle-user"></i> LOGIN');
+    $("#auth-action-btn")
+    .html('<i class="fa-solid fa-circle-user"></i> <span class="btn-text">LOGIN</span>');
 
     // 비공개 아카이브 잠금 및 내부 카드 비우기 (개발자 도구 노출 방지)
     $("#board-content").hide();
